@@ -433,6 +433,132 @@
                 <p>Visualizamos la placa ruteada al 100%: verificamos el paso de las pistas de cobre, la inclusión del plano de tierra y que los nombres de los componentes impresos en la serigrafía (Top Overlay) no se encimen sobre las donas de soldadura.</p>
             </article>
 
+            <!-- Tarjeta 1: Introducción -->
+    <div class="card">
+      <span class="badge">Diseño en Altium</span>
+      <h3>¿Qué es el área de corte de la placa?</h3>
+      <p>
+        Antes de mandar a fabricar o de cortar una placa en la Roland SRM-20, hay que decirle al programa
+        cuál es la forma real que va a tener. En Altium Designer a esto se le llama <strong>Board Shape</strong>
+        (forma de la placa), y es el contorno por donde la máquina va a cortar el material. Por defecto,
+        Altium crea una placa rectangular genérica, pero en nuestro proyecto necesitábamos una forma propia
+        que se adaptara al diseño del control, así que tuvimos que dibujarla a mano.
+      </p>
+      <p>
+        El proceso se resume en tres pasos: dibujar el contorno con líneas, seleccionar ese dibujo y
+        convertirlo en la forma oficial de la placa. A continuación explico cada uno con capturas de
+        nuestro proyecto <em>ProyectoSwitch</em>.
+      </p>
+    </div>
+
+    <!-- Tarjeta 2: Herramienta de línea -->
+    <div class="card">
+      <span class="badge">Diseño en Altium · Paso 1</span>
+      <h3>Seleccionar la herramienta de línea</h3>
+      <img src="img/altium-corte-1.png" alt="Barra de herramientas de Altium con la herramienta de línea marcada en rojo">
+      <p>
+        Con el archivo de la placa abierto (<code>PCB1.PcbDoc</code>), en la parte superior del área de trabajo
+        aparece una barra flotante con varias herramientas llamada <strong>Active Bar</strong>. El último botón,
+        el que tiene una línea diagonal, es la herramienta <strong>Place Line</strong>, que sirve para dibujar
+        líneas libres sobre la placa. Es la que usamos para empezar el dibujo del borde. También se puede
+        encontrar en el menú <strong>Place &gt; Line</strong>.
+      </p>
+      <p>
+        Un detalle importante es fijarse en qué capa se va a dibujar. En la esquina superior izquierda,
+        Altium muestra la capa activa (en la captura aparece <em>Multi-Layer</em>), además de las coordenadas
+        <strong>x</strong> y <strong>y</strong> del cursor en mils y el <em>Snap</em> de 5 mil, que es la distancia
+        mínima a la que el cursor “salta” para que las líneas queden alineadas. Para el contorno de la placa
+        lo recomendable es usar una capa mecánica (por ejemplo <em>Mechanical 1</em>), que se elige en las
+        pestañas de capas de la parte inferior de la pantalla, para que el borde no se confunda con pistas
+        de cobre.
+      </p>
+    </div>
+
+    <!-- Tarjeta 3: Dibujar el contorno -->
+    <div class="card">
+      <span class="badge">Diseño en Altium · Paso 2</span>
+      <h3>Dibujar el contorno de la placa</h3>
+      <img src="img/altium-corte-3.png" alt="Línea del contorno de la placa dibujándose en Altium con el cursor verde">
+      <p>
+        Con la herramienta activa, se hace clic en el punto donde empieza el borde y luego se va haciendo clic
+        en cada esquina de la figura. Cada clic fija un vértice y el programa va uniendo los puntos con
+        líneas. En la captura se ve cómo se está dibujando uno de los segmentos: la línea gris clara es el
+        tramo que se está colocando y la línea diagonal de abajo es parte del contorno que ya estaba hecho.
+      </p>
+      <p>
+        Mientras se dibuja, el recuadro de información ayuda mucho: muestra la posición del cursor
+        (<strong>x</strong>, <strong>y</strong>), la distancia recorrida desde el último punto
+        (<strong>dx</strong>, <strong>dy</strong>) y los datos de la línea, por ejemplo que tiene
+        <strong>10 mil de ancho</strong> y <strong>695 mil de largo</strong>. Con estos valores se pueden cuidar
+        las medidas para que la placa quede del tamaño exacto que necesitamos y quepa en la carcasa.
+        Para cambiar el ángulo de las esquinas (rectas, a 45° o curvas) se presiona <kbd>Shift</kbd> +
+        <kbd>Espacio</kbd> mientras se dibuja.
+      </p>
+      <p>
+        La regla más importante de este paso es que <strong>la figura debe quedar cerrada</strong>: el último
+        punto tiene que terminar exactamente sobre el primero. Si queda un pequeño hueco entre dos líneas,
+        Altium no podrá convertir el dibujo en la forma de la placa. Para terminar de dibujar se presiona
+        <kbd>Esc</kbd> o clic derecho.
+      </p>
+    </div>
+
+    <!-- Tarjeta 4: Seleccionar el dibujo -->
+    <div class="card">
+      <span class="badge">Diseño en Altium · Paso 3</span>
+      <h3>Seleccionar todo el contorno</h3>
+      <p>
+        Una vez cerrada la figura, hay que seleccionar todas las líneas que forman el borde. Se puede hacer
+        de dos formas: manteniendo presionado <kbd>Shift</kbd> y haciendo clic en cada línea una por una, o
+        arrastrando un recuadro de selección con el mouse que cubra todo el dibujo. Hay que revisar que
+        estén seleccionadas <strong>todas</strong> las líneas del contorno y que no se haya colado ningún
+        otro objeto, como un componente o una pista, porque Altium usará todo lo seleccionado para
+        calcular la forma.
+      </p>
+    </div>
+
+    <!-- Tarjeta 5: Definir la forma -->
+    <div class="card">
+      <span class="badge">Diseño en Altium · Paso 4</span>
+      <h3>Convertir el dibujo en la forma de la placa</h3>
+      <img src="img/altium-corte-2.png" alt="Menú Design de Altium con la opción Board Shape y Define Board Shape from Selected Objects">
+      <p>
+        Con el contorno seleccionado, se abre la pestaña <strong>Design</strong> en el menú superior. Dentro
+        de ella está la opción <strong>Board Shape</strong>, que despliega un submenú con las herramientas
+        para trabajar con la forma de la placa. Ahí se elige
+        <strong>Define Board Shape from Selected Objects</strong>, que significa “definir la forma de la placa
+        a partir de los objetos seleccionados”.
+      </p>
+      <p>
+        Al hacer clic, Altium toma el dibujo que hicimos y lo convierte en el borde oficial de la placa:
+        el área negra rectangular que venía por defecto desaparece y la placa toma la forma de nuestro
+        contorno. A partir de este momento, todo lo que quede fuera de ese borde ya no forma parte de la
+        placa, así que los componentes y pistas deben quedar dentro.
+      </p>
+      <p>
+        En el mismo submenú hay otras opciones útiles: <strong>Create Primitives From Board Shape</strong>
+        hace lo contrario (crea líneas a partir de una forma ya definida) y <strong>Define Board Cutout</strong>
+        sirve para hacer huecos dentro de la placa, por ejemplo si se necesita un agujero grande en el centro.
+      </p>
+    </div>
+
+    <!-- Tarjeta 6: Revisión -->
+    <div class="card">
+      <span class="badge">Diseño en Altium · Paso 5</span>
+      <h3>Revisar el resultado</h3>
+      <p>
+        Para confirmar que la forma quedó bien, se puede presionar la tecla <kbd>3</kbd> y ver la placa en
+        vista 3D; ahí se nota claramente el contorno real de la tarjeta. Para regresar a la vista normal se
+        presiona <kbd>2</kbd>. Si la forma no se generó o se ve extraña, normalmente es porque el contorno
+        no estaba bien cerrado o porque había otros objetos seleccionados; en ese caso se corrigen las
+        líneas y se repite el paso anterior.
+      </p>
+      <p>
+        Este borde es el que después se exporta junto con los demás archivos de fabricación (en nuestro caso
+        con los archivos de CAMtastic y los Gerber), para que la máquina sepa exactamente por dónde cortar
+        la placa.
+      </p>
+    </div>
+
             <article class="card searchable">
                 <span class="badge">Placa 3D</span>
                 <h3>17. Visualización fotorrealista en 3D (Tecla 3)</h3>
