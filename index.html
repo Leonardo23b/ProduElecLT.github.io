@@ -1001,7 +1001,7 @@
         </section>
 
 
-        <!-- ================= PESTAÑA: MULTISIM (TODAS CORREGIDAS A .PNG) ================= -->
+        <!-- ================= PESTAÑA: MULTISIM ================= -->
         <section id="multisim" class="tab-content">
             <div class="search-box">
                 <input type="text" onkeyup="filterCards(this)" placeholder="🔍 Buscar en Multisim...">
@@ -1026,7 +1026,7 @@
                 <p>La rejilla ayuda a que los componentes queden alineados y a que los cables se conecten limpiamente. En la parte superior están los botones para guardar, deshacer, hacer zoom y, más adelante, los de ejecutar, pausar y detener la simulación.</p>
             </article>
 
-           <!-- 2. Barra de instrumentos virtuales -->
+            <!-- 2. Barra de instrumentos virtuales -->
             <article class="card searchable">
                 <span class="badge">Instrumentación</span>
                 <h3>Barra lateral de instrumentos virtuales</h3>
@@ -1125,41 +1125,60 @@
                 <p>Usar un modelo de banco nos acostumbra a los equipos que encontraremos en el laboratorio físico, con sus botones y funciones reales.</p>
             </article>
 
-            <!-- ============ NUEVA: SIMULACIONES EN MULTISIM ============ -->
+            <!-- ============ NUEVAS TARJETAS: FORMAS DE SIMULAR EN MULTISIM ============ -->
             <article class="card searchable">
-                <span class="badge">Simulaciones</span>
-                <h3>¿Cómo funcionan las simulaciones en Multisim?</h3>
-                <p>Una simulación es el momento en que Multisim toma el esquemático y calcula, con el motor SPICE, cuánto voltaje y corriente hay en cada punto del circuito. Se controla desde los botones de la barra superior: <strong>Run</strong> (iniciar), <strong>Pause</strong> (pausar) y <strong>Stop</strong> (detener). Mientras corre, los instrumentos muestran las lecturas en tiempo real y podemos cambiar valores de componentes para ver cómo reacciona el circuito.</p>
-
-                <!-- Fotos de la simulación (compactas, lado a lado) -->
-                <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 15px 0;">
-                    <figure style="margin: 0; flex: 1 1 250px; max-width: 380px;">
-                        <img src="sim1.png" alt="Simulación en ejecución en Multisim" style="width: 100%; height: auto; border-radius: 8px;">
-                        <figcaption style="font-size: 0.85em; text-align: center; margin-top: 5px;">Simulación en ejecución</figcaption>
-                    </figure>
-                    <figure style="margin: 0; flex: 1 1 250px; max-width: 380px;">
-                        <img src="sim2.png" alt="Resultado de la simulación con instrumentos" style="width: 100%; height: auto; border-radius: 8px;">
-                        <figcaption style="font-size: 0.85em; text-align: center; margin-top: 5px;">Resultado en los instrumentos</figcaption>
-                    </figure>
-                </div>
-
-                <p>Los tipos de simulación más comunes son:</p>
-                <ul style="margin: 15px 0 15px 25px; line-height: 1.8;">
-                    <li><strong>Simulación interactiva:</strong> la que usamos en esta práctica con el botón Run; sirve para ver lecturas al instante con multímetros y osciloscopios.</li>
-                    <li><strong>Punto de operación DC:</strong> calcula los voltajes y corrientes estables del circuito sin variaciones en el tiempo, ideal para circuitos con resistencias y fuentes de corriente continua.</li>
-                    <li><strong>Análisis transitorio:</strong> muestra cómo cambian las señales con el tiempo, útil para capacitores, inductores y señales variables.</li>
-                    <li><strong>Barrido AC:</strong> analiza la respuesta del circuito a distintas frecuencias, como en filtros.</li>
+                <span class="badge">Modos de Simulación</span>
+                <h3>13. Tipos de análisis disponibles en Multisim</h3>
+                <img src="multi1.png" alt="Ventana Analyses and Simulation de Multisim" style="width: 100%; max-width: 800px; height: auto;">
+                <p>Desde el menú <code>Simulate &gt; Analyses and Simulation</code> podemos elegir distintos métodos matemáticos para estudiar un circuito según lo que necesitemos comprobar:</p>
+                <ul style="margin: 12px 0 12px 25px; line-height: 1.7;">
+                    <li><strong>Interactive Simulation:</strong> Es el modo en tiempo real que usamos con el botón <em>Run</em>. Permite interactuar con interruptores, potenciómetros e instrumentos virtuales como si estuviéramos en la mesa de trabajo.</li>
+                    <li><strong>DC Operating Point:</strong> Calcula de golpe todos los voltajes y corrientes estables en corriente continua sin necesidad de colocar multímetros en cada nodo.</li>
+                    <li><strong>AC Sweep y Transient:</strong> Analizan cómo responde el circuito ante cambios de frecuencia (útil para filtros) o cómo evolucionan las señales a lo largo del tiempo (ideal para capacitores e inductores).</li>
+                    <li><strong>Parameter Sweep y Monte Carlo:</strong> Evalúan cómo cambia el comportamiento del circuito al variar el valor o la tolerancia de un componente.</li>
                 </ul>
-                <p>Una buena práctica es comparar siempre la lectura del simulador con el cálculo teórico. Si ambos coinciden, como en la medición de R1 y R3, sabemos que el circuito está bien armado. Si no coinciden, normalmente el problema es un valor mal escrito, una tierra faltante o un cable sin conectar.</p>
-                <span class="date">Del esquemático a los resultados</span>
             </article>
-        
-        <!-- Conclusión Multisim -->
+
+            <article class="card searchable">
+                <span class="badge">Simulación Práctica · Paso 1</span>
+                <h3>14. Selección del instrumento y conexión en el circuito</h3>
+                <img src="multi6.png" alt="Selección del multímetro en la barra lateral" style="width: 100%; max-width: 800px; height: auto;">
+                <p>Para realizar una simulación interactiva práctica sobre un circuito mixto (con resistencias en serie y en paralelo alimentadas a 12 V), seleccionamos el icono del <strong>Multímetro</strong> en la barra lateral derecha y lo arrastramos al área de trabajo.</p>
+                <img src="multi5.png" alt="Doble clic sobre el multímetro conectado en serie" style="width: 100%; max-width: 800px; height: auto;">
+                <p>En este ejemplo conectamos las terminales del multímetro (<strong>XMM1</strong>) <strong>en serie</strong> a la salida de R1 (1 kΩ) para abrir la rama y poder medir la corriente total que circula por el circuito. Después hacemos doble clic sobre el icono del multímetro para abrir su carátula.</p>
+            </article>
+
+            <article class="card searchable">
+                <span class="badge">Simulación Práctica · Paso 2</span>
+                <h3>15. Configuración del modo de medición e inicio (Run)</h3>
+                <img src="multi4.png" alt="Configuración de amperímetro DC antes de correr simulación" style="width: 100%; max-width: 800px; height: auto;">
+                <p>En la ventana del multímetro seleccionamos la magnitud a medir —en este caso <strong>A</strong> (Amperes)— y elegimos la línea recta para indicar <strong>corriente continua (DC)</strong>. Mientras la simulación está detenida, la pantalla muestra rayas (<code>-----</code>).</p>
+                <img src="multi8.png" alt="Botón verde Run (F5) para iniciar la simulación" style="width: 100%; max-width: 800px; height: auto;">
+                <p>Para arrancar el cálculo presionamos el botón verde de <strong>Run</strong> (o la tecla <code>F5</code>) en la barra superior. A su lado tenemos los botones de <em>Pause</em> y <em>Stop</em> para detener el proceso cuando queramos modificar valores.</p>
+            </article>
+
+            <article class="card searchable">
+                <span class="badge">Simulación Práctica · Paso 3</span>
+                <h3>16. Lectura de corriente y comprobación de errores de conexión</h3>
+                <img src="multi7.png" alt="Lectura correcta de 5.288 mA en modo amperímetro" style="width: 100%; max-width: 800px; height: auto;">
+                <p>Al iniciar la simulación, el multímetro marca <strong>5.288 mA</strong>. Este dato coincide con el cálculo teórico: el paralelo de R2 (2.2 kΩ) y R3 (3 kΩ) equivale a 1.269 kΩ, que sumados a R1 (1 kΩ) dan 2.269 kΩ totales; al dividir 12 V entre 2.269 kΩ obtenemos exactamente 5.288 mA.</p>
+                <img src="multi2.png" alt="Lectura de 12V al cambiar a voltímetro manteniendo conexión en serie" style="width: 100%; max-width: 800px; height: auto;">
+                <p>Si durante la simulación cambiamos el multímetro a modo voltímetro (<strong>V</strong>) manteniendo esa misma conexión en serie, la lectura sube a <strong>12 V</strong> y la corriente del circuito cae a cero. Esto ocurre porque un voltímetro ideal tiene resistencia interna infinita y abre el circuito, demostrando la importancia de conectar cada instrumento correctamente (en serie para corriente y en paralelo para voltaje).</p>
+            </article>
+
+            <article class="card searchable">
+                <span class="badge">Resumen de Ejecución</span>
+                <h3>17. Flujo completo de simulación interactiva</h3>
+                <img src="multi3.png" alt="Vista general de la simulación activa en Multisim" style="width: 100%; max-width: 800px; height: auto;">
+                <p>En la vista general comprobamos que el entorno de simulación funciona de forma integral: el motor SPICE resuelve el circuito en tiempo real mientras visualizamos el esquema, las conexiones a tierra y las lecturas de los instrumentos en una misma ventana antes de pasar al diseño físico de la PCB.</p>
+            </article>
+
+            <!-- Conclusión Multisim -->
             <article class="card searchable">
                 <span class="badge">Conclusión</span>
                 <h3>¿Por qué conviene simular en Multisim antes de fabricar la PCB?</h3>
                 <p>
-                    Implementar simulaciones previas en Multisim resulta fundamental dentro del flujo de diseño electrónico por varias razones :
+                    Implementar simulaciones previas en Multisim resulta fundamental dentro del flujo de diseño electrónico por varias razones:
                 </p>
                 <ul style="margin: 15px 0 15px 25px; line-height: 1.8;">
                     <li><strong>Prevención de errores y costos:</strong> Permite detectar fallas en el conexionado, valores incorrectos de resistencias o saturaciones de corriente antes de mandar a cortar la placa de cobre o soldar los componentes, evitando el desperdicio de material y componentes dañados.</li>
