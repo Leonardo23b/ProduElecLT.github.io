@@ -1000,7 +1000,8 @@
             </article>
         </section>
 
-<!-- ================= PESTAÑA: MULTISIM (TODAS CORREGIDAS A .PNG) ================= -->
+
+        <!-- ================= PESTAÑA: MULTISIM (TODAS CORREGIDAS A .PNG) ================= -->
         <section id="multisim" class="tab-content">
             <div class="search-box">
                 <input type="text" onkeyup="filterCards(this)" placeholder="🔍 Buscar en Multisim...">
@@ -1012,6 +1013,7 @@
                 <h3>Resumen: ¿Qué es NI Multisim?</h3>
                 <img src="logomultisim.jpg" alt="Logo de NI Multisim" style="width: 100%; max-width: 800px; height: auto;">
                 <p>NI Multisim es un programa de simulación de circuitos basado en SPICE. Nos permite dibujar esquemáticos, probar el funcionamiento de circuitos analógicos y digitales en tiempo real y medir voltajes y corrientes antes de armar físicamente la placa.</p>
+                <p>SPICE es el motor matemático que resuelve las ecuaciones de cada componente y de cada nodo del circuito; Multisim le pone una interfaz gráfica y un laboratorio virtual encima. Gracias a eso podemos trabajar igual que en una mesa de electrónica real: colocamos componentes, los conectamos y los medimos con instrumentos, pero sin riesgo de quemar nada.</p>
                 <span class="date">Entorno de diseño y simulación virtual</span>
             </article>
 
@@ -1021,6 +1023,7 @@
                 <h3>Área de trabajo de Multisim</h3>
                 <img src="ms1.png" alt="Ventana principal de Multisim" style="width: 100%; max-width: 800px; height: auto;">
                 <p>Al iniciar Multisim se abre la hoja de trabajo en blanco con su rejilla de puntos y las barras de herramientas superiores para controlar la simulación y gestionar el proyecto.</p>
+                <p>La rejilla ayuda a que los componentes queden alineados y a que los cables se conecten limpiamente. En la parte superior están los botones para guardar, deshacer, hacer zoom y, más adelante, los de ejecutar, pausar y detener la simulación.</p>
             </article>
 
            <!-- 2. Barra de instrumentos virtuales -->
@@ -1029,6 +1032,7 @@
                 <h3>Barra lateral de instrumentos virtuales</h3>
                 <img src="ms2.png" alt="Barra de instrumentos de medición" style="width: 100%; max-width: 800px; height: auto;">
                 <p>A la derecha de la pantalla tenemos la barra con todos los aparatos de laboratorio virtuales: multímetros, generadores de funciones, osciloscopios y analizadores lógicos listos para conectarse al circuito.</p>
+                <p>Cada instrumento se comporta como su equivalente real: el multímetro mide voltaje, corriente o resistencia; el generador de funciones entrega señales senoidales, cuadradas o triangulares; y el osciloscopio nos deja ver cómo cambia una señal a lo largo del tiempo.</p>
             </article>
 
             <!-- 3. Menú de componentes -->
@@ -1037,6 +1041,7 @@
                 <h3>Búsqueda en la base de datos de componentes</h3>
                 <img src="ms3.png" alt="Ventana Select a Component" style="width: 100%; max-width: 800px; height: auto;">
                 <p>Desde el menú de componentes ("Place Basic") accedemos a la librería completa para buscar elementos pasivos como resistencias, capacitores o inductores organizados por familias.</p>
+                <p>La ventana "Select a Component" separa los componentes en grupos (Basic, Diodes, Transistors, Analog, TTL, CMOS, etc.) y dentro de cada uno en familias. Esto facilita encontrar rápido la pieza que necesitamos, ya sea un valor genérico o un modelo comercial específico.</p>
             </article>
 
             <!-- 4. Ajuste de valor -->
@@ -1045,6 +1050,7 @@
                 <h3>Configuración del valor de la resistencia</h3>
                 <img src="ms4.png" alt="Propiedades de la resistencia y valor en Ohms" style="width: 100%; max-width: 800px; height: auto;">
                 <p>Al hacer doble clic en el componente abrimos la pestaña "Value", donde podemos escribir el valor exacto de resistencia (en Ohms, kΩ, etc.) y definir su tolerancia para el cálculo de la simulación.</p>
+                <p>Es importante revisar bien el valor y la unidad antes de simular: confundir Ω con kΩ cambia por completo los resultados. La tolerancia sirve para analizar qué tanto puede variar el circuito con componentes reales, que nunca son perfectos.</p>
             </article>
 
             <!-- 5. Etiquetado -->
@@ -1053,6 +1059,7 @@
                 <h3>Etiquetado y nombre del componente (RefDes)</h3>
                 <img src="ms5.png" alt="Pestaña Label del componente" style="width: 100%; max-width: 800px; height: auto;">
                 <p>En la pestaña "Label" cambiamos el identificador del componente (como R1, R2 o R3) para mantener ordenado el esquema y saber qué elemento estamos midiendo en cada punto.</p>
+                <p>Este identificador (RefDes) es el mismo que después aparece en la lista de materiales y en la placa, así que mantenerlo ordenado desde el simulador nos ahorra confusiones al pasar el diseño a Altium o KiCad.</p>
             </article>
 
             <!-- 6. Conexión de terminales -->
@@ -1061,6 +1068,7 @@
                 <h3>Interconexión entre componentes</h3>
                 <img src="ms6.png" alt="Cableado entre terminales con puntero en cruz" style="width: 100%; max-width: 800px; height: auto;">
                 <p>Al pasar el cursor por los extremos de las resistencias, el cursor cambia a un puntero de cableado con el que podemos trazar las líneas para unir las terminales entre sí.</p>
+                <p>Para conectar basta con hacer clic en una terminal, arrastrar hasta la otra y soltar. Si el cable no se une, la terminal queda "al aire" y el simulador lo tratará como un circuito abierto, algo que conviene revisar cuando las lecturas salen en cero.</p>
             </article>
 
             <!-- 7. Fuentes de alimentación -->
@@ -1069,6 +1077,7 @@
                 <h3>Selección de fuentes de voltaje y tierra</h3>
                 <img src="ms7.png" alt="Ventana de selección de fuentes y Ground" style="width: 100%; max-width: 800px; height: auto;">
                 <p>Desde el icono de fuentes ("Place Source") abrimos la categoría de alimentación para insertar fuentes de corriente continua (DC Power), alterna o la referencia a tierra (Ground).</p>
+                <p>La tierra es obligatoria: es el punto de 0 V que el simulador usa como referencia para calcular todos los demás voltajes. Sin ella, la simulación no arranca o marca error de nodo flotante.</p>
             </article>
 
             <!-- 8. Circuito cerrado con tierra -->
@@ -1077,6 +1086,7 @@
                 <h3>Circuito cerrado con referencia a tierra</h3>
                 <img src="ms8.png" alt="Circuito completo con fuente de 12V y tierra" style="width: 100%; max-width: 800px; height: auto;">
                 <p>Terminamos de conectar la fuente de 12V en serie con las resistencias y agregamos la tierra al nodo inferior para que el simulador pueda calcular las caídas de tensión correctamente.</p>
+                <p>Con esto el circuito queda cerrado: la corriente sale de la fuente, atraviesa las resistencias en serie y regresa a tierra. Antes de simular conviene hacer una última revisión visual de que no haya cables sueltos ni componentes sin conectar.</p>
             </article>
 
             <!-- 9. Conectar multímetro en el circuito -->
@@ -1085,6 +1095,7 @@
                 <h3>Colocación del multímetro digital</h3>
                 <img src="ms9.png" alt="Multímetro virtual XMM1 colocado en el lienzo" style="width: 100%; max-width: 800px; height: auto;">
                 <p>Seleccionamos el multímetro de la barra lateral y lo arrastramos al lienzo para medir la caída de voltaje en la primera resistencia (R1).</p>
+                <p>Para medir voltaje el multímetro se conecta en paralelo con el componente (una terminal a cada lado de R1), a diferencia de la corriente, que se mide en serie.</p>
             </article>
 
             <!-- 10. Medición en R1 -->
@@ -1093,6 +1104,7 @@
                 <h3>Medición de voltaje sobre la primera resistencia</h3>
                 <img src="ms10.png" alt="Pantalla del multímetro marcando 2.164 V" style="width: 100%; max-width: 800px; height: auto;">
                 <p>Iniciamos la simulación con el botón verde de "Run" y abrimos la carátula del multímetro: configurado en voltaje continuo (V DC), nos marca 2.164 V sobre la resistencia de 2.2 kΩ.</p>
+                <p>Este valor coincide con la teoría: la corriente del circuito es 12 V / 12.2 kΩ ≈ 0.9836 mA, y al multiplicarla por 2.2 kΩ obtenemos 2.164 V.</p>
             </article>
 
             <!-- 11. Medición simultánea en R1 y R3 -->
@@ -1101,6 +1113,7 @@
                 <h3>Medición de voltaje en ambas resistencias</h3>
                 <img src="ms11.png" alt="Dos multímetros midiendo voltajes de 2.164V y 9.836V" style="width: 100%; max-width: 800px; height: auto;">
                 <p>Conectamos un segundo multímetro (XMM2) en paralelo con R3 (10 kΩ). El primero registra 2.164 V y el segundo 9.836 V, sumando los 12 V totales de la fuente según la ley de voltajes de Kirchhoff.</p>
+                <p>Este circuito además funciona como divisor de voltaje: el voltaje se reparte en proporción al valor de cada resistencia, por eso la de 10 kΩ se queda con la mayor parte.</p>
             </article>
 
             <!-- 12. Multímetro de banco Agilent -->
@@ -1109,6 +1122,36 @@
                 <h3>Simulación con multímetro de banco de alta precisión</h3>
                 <img src="ms12.png" alt="Multímetro Agilent 34401A mostrando 09.83605 VDC" style="width: 100%; max-width: 800px; height: auto;">
                 <p>Además de los multímetros básicos, Multisim permite usar modelos de laboratorio reales como el Agilent 34401A, mostrando la lectura con mayor precisión decimal (9.83605 VDC) en su panel digital interactivo.</p>
+                <p>Usar un modelo de banco nos acostumbra a los equipos que encontraremos en el laboratorio físico, con sus botones y funciones reales.</p>
+            </article>
+
+            <!-- ============ NUEVA: SIMULACIONES EN MULTISIM ============ -->
+            <article class="card searchable">
+                <span class="badge">Simulaciones</span>
+                <h3>¿Cómo funcionan las simulaciones en Multisim?</h3>
+                <p>Una simulación es el momento en que Multisim toma el esquemático y calcula, con el motor SPICE, cuánto voltaje y corriente hay en cada punto del circuito. Se controla desde los botones de la barra superior: <strong>Run</strong> (iniciar), <strong>Pause</strong> (pausar) y <strong>Stop</strong> (detener). Mientras corre, los instrumentos muestran las lecturas en tiempo real y podemos cambiar valores de componentes para ver cómo reacciona el circuito.</p>
+
+                <!-- Fotos de la simulación (compactas, lado a lado) -->
+                <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 15px 0;">
+                    <figure style="margin: 0; flex: 1 1 250px; max-width: 380px;">
+                        <img src="sim1.png" alt="Simulación en ejecución en Multisim" style="width: 100%; height: auto; border-radius: 8px;">
+                        <figcaption style="font-size: 0.85em; text-align: center; margin-top: 5px;">Simulación en ejecución</figcaption>
+                    </figure>
+                    <figure style="margin: 0; flex: 1 1 250px; max-width: 380px;">
+                        <img src="sim2.png" alt="Resultado de la simulación con instrumentos" style="width: 100%; height: auto; border-radius: 8px;">
+                        <figcaption style="font-size: 0.85em; text-align: center; margin-top: 5px;">Resultado en los instrumentos</figcaption>
+                    </figure>
+                </div>
+
+                <p>Los tipos de simulación más comunes son:</p>
+                <ul style="margin: 15px 0 15px 25px; line-height: 1.8;">
+                    <li><strong>Simulación interactiva:</strong> la que usamos en esta práctica con el botón Run; sirve para ver lecturas al instante con multímetros y osciloscopios.</li>
+                    <li><strong>Punto de operación DC:</strong> calcula los voltajes y corrientes estables del circuito sin variaciones en el tiempo, ideal para circuitos con resistencias y fuentes de corriente continua.</li>
+                    <li><strong>Análisis transitorio:</strong> muestra cómo cambian las señales con el tiempo, útil para capacitores, inductores y señales variables.</li>
+                    <li><strong>Barrido AC:</strong> analiza la respuesta del circuito a distintas frecuencias, como en filtros.</li>
+                </ul>
+                <p>Una buena práctica es comparar siempre la lectura del simulador con el cálculo teórico. Si ambos coinciden, como en la medición de R1 y R3, sabemos que el circuito está bien armado. Si no coinciden, normalmente el problema es un valor mal escrito, una tierra faltante o un cable sin conectar.</p>
+                <span class="date">Del esquemático a los resultados</span>
             </article>
         
         <!-- Conclusión Multisim -->
