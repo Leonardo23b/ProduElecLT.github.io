@@ -216,90 +216,136 @@
 
             <article class="card searchable">
                 <span class="badge">KiCad</span>
-                <h3>Resumen: ¿Qué es KiCad?</h3>
+                <h3>1. Resumen: ¿Qué es KiCad y cuál es su flujo de trabajo?</h3>
                 <img src="logokicad.webp" alt="Logo de KiCad" style="width: 100%; max-width: 800px; height: auto;">
-                <p>KiCad es un paquete de software de código abierto para la automatización del diseño electrónico (EDA). Los programas permiten la captura de esquemas y el diseño de placas de circuito impreso (PCB) con salida en formato Gerber e IPC-2581 . El paquete funciona en Windows, Linux y macOS y está licenciado bajo la licencia GNU GPL v3 .</p>
+                <p>KiCad es un paquete de software libre y de código abierto para la automatización del diseño electrónico (EDA). Su suite integra todas las etapas necesarias para llevar un circuito desde la idea conceptual hasta los archivos listos para fabricación: captura de diagramas esquemáticos, simulación SPICE, asignación de huellas físicas (footprints), ruteo de placas de circuito impreso (PCB) y visualización tridimensional en tiempo real.</p>
+                <p>Funciona bajo licencia GNU GPL v3 en Windows, Linux y macOS, y permite exportar archivos estándar de la industria como <strong>Gerber</strong>, <strong>Excellon</strong> (perforaciones) y trazados vectoriales <strong>SVG</strong> para fresadoras CNC como la Roland monoFab SRM-20.</p>
                 <span class="date">Fuente: https://www.kicad.org/about/kicad/</span>
             </article>
 
             <article class="card searchable">
-                <span class="badge">Menu</span>
-                <h3>Menu principal de KiCad</h3>
-                <p>Al iniciar un proyecto de KiCad podemos observar en la barra lateral de KiCad los editores que tenemos disponibles, como lo es el editor de esquemas, el editor de simbolos o el editor de placas.</p>
-                <img src="Imagen1.png" alt="Imagen" style="width: 100%; max-width: 800px; height: auto;">
-                <p>Además de eso tambien encontramos los menus usuales de "Archivo" donde podemos encontrar para abrir, guardar o clonar algun documento que tengamos; "Editar"para copiar, pegar o cortar; o "Herramientas" entre otras; como es usual encontrar en cualquier aplicación con creación de archivos.</p>
+                <span class="badge">Menú Principal</span>
+                <h3>2. Gestor de proyectos y editores principales de KiCad</h3>
+                <p>Al crear o abrir un proyecto en KiCad (<code>.kicad_pro</code>), se despliega la ventana principal del gestor, donde se centralizan todos los archivos vinculados al diseño. En el panel derecho tenemos acceso directo a los editores fundamentales:</p>
+                <img src="Imagen1.png" alt="Menú principal y editores de KiCad" style="width: 100%; max-width: 800px; height: auto;">
+                <ul style="margin: 12px 0 12px 25px; line-height: 1.7;">
+                    <li><strong>Editor de esquemas (<code>.kicad_sch</code>):</strong> Donde se dibujan las conexiones lógicas del circuito mediante símbolos eléctricos.</li>
+                    <li><strong>Editor de símbolos:</strong> Permite crear o modificar símbolos esquemáticos personalizados cuando un componente no existe en la base de datos.</li>
+                    <li><strong>Editor de placas (<code>.kicad_pcb</code>):</strong> Donde se acomodan físicamente los componentes, se trazan las pistas de cobre y se define el contorno de corte.</li>
+                    <li><strong>Editor de huellas (Footprints):</strong> Sirve para diseñar o ajustar las dimensiones reales de los pads de soldadura de cada encapsulado.</li>
+                </ul>
+                <p>Además, en la barra superior contamos con los menús clásicos de <em>Archivo</em>, <em>Editar</em>, <em>Ver</em> y <em>Herramientas</em>, desde donde gestionamos respaldos, librerías y utilidades como la calculadora de ancho de pistas.</p>
             </article>
 
             <article class="card searchable">
-                <span class="badge">KidCad FabLib</span>
-                <h3>¿Cómo instalar KidCad FabLib?</h3>
-                <img src="Imagen2.png" alt="Imagen" style="width: 100%; max-width: 800px; height: auto;">
-                <p>Abrimos el menu de Herramientas buscando el "Administrador de Complementos y Contenido" y lo abrimos, lo cual nos abrira un menu.</p>
-                <img src="Imagen3.png" alt="Imagen" style="width: 100%; max-width: 800px; height: auto;">
-                <p>En dicho menu vamos a buscar en el filtro la libreria de "KidCd FabLib" y la instalamos. Una vez instalada vamos a reiniciar el programa para asegurarnos de poder utilizar esta libreria.</p>
+                <span class="badge">KiCad FabLib</span>
+                <h3>3. Instalación de la librería de fabricación (KiCad FabLib)</h3>
+                <img src="Imagen2.png" alt="Administrador de Complementos y Contenido en KiCad" style="width: 100%; max-width: 800px; height: auto;">
+                <p>Para trabajar con componentes cuyas huellas (pads) sean lo suficientemente amplias y resistentes para el maquinado en fresadora CNC y la soldadura manual en laboratorio, instalamos la librería estándar de FabLab. Para ello abrimos el menú <strong>Herramientas &gt; Administrador de Complementos y Contenido</strong> (Plugin and Content Manager).</p>
+                <img src="Imagen3.png" alt="Instalación de KiCad FabLib desde el repositorio" style="width: 100%; max-width: 800px; height: auto;">
+                <p>Dentro del administrador seleccionamos la pestaña de <em>Librerías</em>, escribimos <strong>"KiCad FabLib"</strong> en el filtro de búsqueda, pulsamos <em>Instalar</em> y aplicamos los cambios pendientes. Una vez finalizada la descarga, es recomendable reiniciar KiCad para que tanto los símbolos como sus footprints asociados queden indexados y disponibles en los editores.</p>
             </article>
 
             <article class="card searchable">
-                <span class="badge">Esquemas</span>
-                <h3>Editor de esquemas</h3>
-                <p>Lo primero que vamos a ocupar es el editor de esquemas el cual podemos abrir desde el menu lateral en el inicio o en la barra de Herramientas en la parte superior.</p>
-                <img src="Imagen4.png" alt="Imagen" style="width: 100%; max-width: 800px; height: auto;">
-                <p>Una vez abierto nos desplegara la ventana de la anterior imagen, en donde podremos crear, editar y conectar todos nuestros diagramas para realizar un circuito.</p>
+                <span class="badge">Esquemáticos</span>
+                <h3>4. Entorno del Editor de Esquemas</h3>
+                <p>Todo diseño electrónico comienza en el <strong>Editor de Esquemas</strong>, al cual ingresamos desde el botón correspondiente en el gestor principal o mediante el atajo en la barra superior.</p>
+                <img src="Imagen4.png" alt="Ventana del Editor de Esquemas de KiCad" style="width: 100%; max-width: 800px; height: auto;">
+                <p>Al abrirse nos presenta una hoja normalizada con cajetín de datos (título, fecha, revisión y autores) y una rejilla de trabajo. En este espacio definimos la lógica eléctrica del circuito: qué pin se conecta con cuál, qué valores nominales tiene cada resistencia o capacitor y cómo se distribuyen la alimentación (VCC) y la referencia a tierra (GND), sin preocuparnos todavía por la posición física que tendrán en la placa.</p>
             </article>
         
             <article class="card searchable">
-                <span class="badge">HerramientasE</span>
-                <h3>Herramientas del editor de esquemas</h3>
-                <img src="Imagen5.png" alt="Imagen" style="width: 100%; max-width: 800px; height: auto;">
-                <p>En la barra lateral dentro del editor de esquemás podemos observar diversas herramientas las cuales nos pueden ayudar a identificar e insertar los elementos necesarios para nuestro diagrama</p>
+                <span class="badge">Herramientas Esquema</span>
+                <h3>5. Barra de herramientas del Editor de Esquemas</h3>
+                <img src="Imagen5.png" alt="Barra lateral de herramientas en el editor de esquemas" style="width: 100%; max-width: 800px; height: auto;">
+                <p>En la barra lateral derecha del editor de esquemas encontramos las herramientas esenciales para construir el diagrama con orden y claridad:</p>
+                <ul style="margin: 12px 0 12px 25px; line-height: 1.7;">
+                    <li><strong>Añadir símbolos (Tecla <code>A</code>):</strong> Abre el selector de componentes electrónicos.</li>
+                    <li><strong>Añadir puertos de alimentación (Tecla <code>P</code>):</strong> Permite insertar símbolos de tierra (<code>GND</code>) y rieles de voltaje (<code>+5V</code>, <code>+3.3V</code>).</li>
+                    <li><strong>Añadir cable / Wire (Tecla <code>W</code>):</strong> Traza las conexiones eléctricas reales entre terminales.</li>
+                    <li><strong>Añadir etiqueta de red / Net Label (Tecla <code>L</code>):</strong> Asigna un nombre a un nodo para conectar puntos distantes sin saturar el diagrama de cables cruzados.</li>
+                    <li><strong>Añadir bandera de no conexión (Tecla <code>Q</code>):</strong> Indica al programa que un pin se dejó sin conectar intencionalmente.</li>
+                </ul>
             </article>
         
             <article class="card searchable">
                 <span class="badge">Componentes</span>
-                <h3>¿Cómo agregar un componente?</h3>
-                <p>La parte más importante del editor de esquemas es para poder agregar los componentes que deseamos utilizar. Esto lo podemos hacer de dos maneras, utilizando el comando de la tecla "A" o pulsando el icono de "Colocar Simbolos" que vimos en la barra lateral del editor de esquemas en la parte anterior. Esto nos abrira la siguiente ventana:</p>
-                <img src="Imagen6.png" alt="Imagen" style="width: 100%; max-width: 800px; height: auto;">
-                <p>Una vez abierta esta ventana desde el filtro podremos buscar cualquier componente que deseemos insertar simplemente escribiendolo. Tambien es importante que busquemos insertar los componentes de nuestra libreria que insertamos llamada "PCM_fab"</p>
-                <img src="Imagen7.png" alt="Imagen" style="width: 100%; max-width: 800px; height: auto;">
-                <p>Tambien es importante que verifiquemos que el compomnente que deseemos insertar tenga un footprint ya determiando, debido a que es probable que no podamos encontrar facilmente los componentes que no posean un footprint, es lo que se ve a continuación.</p>
-                <img src="Imagen8.png" alt="Imagen" style="width: 100%; max-width: 800px; height: auto;">
+                <h3>6. Selección de símbolos y verificación de Footprint</h3>
+                <p>Para insertar componentes en el diagrama presionamos la tecla <code>A</code> o hacemos clic en el icono de <em>Añadir símbolos</em>, lo que despliega el selector de librerías:</p>
+                <img src="Imagen6.png" alt="Selector de símbolos en KiCad" style="width: 100%; max-width: 800px; height: auto;">
+                <p>En el cuadro de búsqueda filtramos el componente deseado (por ejemplo resistencias, LEDs, conectores o microcontroladores) asegurándonos de seleccionar las piezas pertenecientes a la librería <strong><code>fab</code></strong> (instalada previamente con FabLib).</p>
+                <img src="Imagen7.png" alt="Selección de componente dentro de la librería fab" style="width: 100%; max-width: 800px; height: auto;">
+                <p>Un punto crítico en este paso es revisar la vista previa inferior derecha antes de aceptar: debemos comprobar que el símbolo ya tenga <strong>asignada una huella física (Footprint)</strong> compatible con nuestro proceso de fabricación (SMD o through-hole). Si un símbolo no tiene huella asociada, no aparecerá cuando pasemos al diseño de la placa física.</p>
+                <img src="Imagen8.png" alt="Verificación de huella física (footprint) asociada al símbolo" style="width: 100%; max-width: 800px; height: auto;">
+            </article>
+
+            <!-- TARJETA NUEVA SIN IMAGEN: ERC Y ANOTACIÓN -->
+            <article class="card searchable">
+                <span class="badge">Verificación Eléctrica · ERC</span>
+                <h3>7. Anotación de componentes y Comprobación de Reglas Eléctricas (ERC)</h3>
+                <p>Antes de saltar al diseño de la placa física, es indispensable validar que el diagrama esquemático no tenga errores lógicos ni referencias duplicadas. Para ello seguimos dos pasos obligatorios en la barra superior del Editor de Esquemas:</p>
+                <ul style="margin: 12px 0 12px 25px; line-height: 1.7;">
+                    <li><strong>Anotar el esquema:</strong> Asigna automáticamente un identificador único (Designator) a cada componente (<code>R1</code>, <code>R2</code>, <code>C1</code>, <code>D1</code>), eliminando los signos de interrogación (<code>R?</code>) que impiden transferir los datos a la PCB.</li>
+                    <li><strong>Ejecutar el ERC (Electrical Rules Checker):</strong> Analiza todas las conexiones del diagrama en busca de pines de salida conectados entre sí (cortocircuitos lógicos), entradas sin alimentar, cables sueltos o etiquetas mal escritas. Solo cuando el reporte de ERC marca <strong>cero errores</strong> estamos listos para pasar al editor de placas.</li>
+                </ul>
             </article>
         
             <article class="card searchable">
-                <span class="badge">Placas</span>
-                <h3>Editor de Placas</h3>
-                <img src="Imagen9.png" alt="Imagen" style="width: 100%; max-width: 800px; height: auto;">
-                <p>Por otro lado tenemos tambien el editor de placas el cual, al igual que el editor de esquemas, podemos abrir desde el menu lateral en el inicio o en la barra de Herramientas en la parte superior, pero a su vez tambien podemos ingresar desde el editor de esquemas al pulsar el icono señalado en la siguiente imamgen.</p>
+                <span class="badge">Placas PCB</span>
+                <h3>8. Transición al Editor de Placas (PCB Editor)</h3>
+                <img src="Imagen9.png" alt="Icono para abrir el Editor de Placas desde el esquemático" style="width: 100%; max-width: 800px; height: auto;">
+                <p>Con el esquemático terminado y verificado, abrimos el <strong>Editor de Placas</strong> directamente desde el icono verde ubicado en la barra superior del editor de esquemas (señalado en la imagen) o desde el gestor principal del proyecto. En este entorno pasamos del plano lógico al mundo físico bidimensional y tridimensional.</p>
             </article>
         
             <article class="card searchable">
-                <span class="badge">Componentes</span>
-                <h3>¿Cómo importar los componentes del editor de esquemas?</h3>
-                <img src="Imagen10.png" alt="Imagen" style="width: 100%; max-width: 800px; height: auto;">
-                <p>Al ya tener abierta la pestaña del editor de placas vamos a necesitar insertar los componentes del diagrama que ya creamos con anterioridad. Para esto vamos a buscar el icono de "Actualizar placa desde esquema" el cual nos va a abrir otra ventanita en la cual vamos a picar el boton de "Actualizar placa", con lo que ya tendriamos nuestros componentes inserador en esta"</p>
+                <span class="badge">Sincronización</span>
+                <h3>9. Importación de componentes desde el esquema (Update PCB)</h3>
+                <img src="Imagen10.png" alt="Herramienta Actualizar placa desde esquema en KiCad" style="width: 100%; max-width: 800px; height: auto;">
+                <p>Al abrir por primera vez el editor de placas, el lienzo aparece vacío. Para traer todos los componentes y sus redes eléctricas desde el diagrama esquemático, pulsamos el icono <strong>"Actualizar placa desde esquema"</strong> (o la tecla <code>F8</code>). Se abrirá una ventana de registro que verifica que cada símbolo tenga su huella asignada; al hacer clic en <em>Actualizar placa</em>, todos los footprints aparecen agrupados en el cursor listos para ser colocados sobre el área de trabajo.</p>
             </article>
         
             <article class="card searchable">
-                <span class="badge">HerramientasP</span>
-                <h3>Herramientas del editor de placas</h3>
-                <p>Una vez que tengamos nuestros componentes en el editor de placas nos vamos a encontrar en la barra lateral derecha diversas herramientas para poder diseñar nuestra placa a nuestro gusto.</p>
-                <img src="Imagen11.png" alt="Imagen" style="width: 100%; max-width: 800px; height: auto;">
-                <p>Pero tambien es importante que dependiendo de nos requisitos y limitaciones que tengamos ajustemos las reglas de diseño. Parra poder ajustar estar reglas vamos a pulsar un pequeño menu desplegable en la parte superior izquierda para despues de eso pulsar el apartado de "Editar tamaños predefinidos" lo cual nos abrira una ventana en la cual buscaremos "Requerimientos" para poder ajustar como es debido las limitaciones que poseamos.</p>
-                <img src="Imagen12.png" alt="Imagen" style="width: 100%; max-width: 800px; height: auto;">
-                <p>Una vez que hayamos avanzado o en su defecto concluido con nuestro diseño de placa, debemos comprobar que nuestro diseño cumpla con las reglas de diseño. Esto lo haremos desde el apartado de de "Comprobar Reglas de diseño" y posterior mente ejecutando el DRC con lo que se nos indicara si tenemos algun incumplimiento de las reglas mediante errores o avisos.</p>
-                <img src="Imagen13.png" alt="Imagen" style="width: 100%; max-width: 800px; height: auto;">
+                <span class="badge">Ruteo y Reglas DRC</span>
+                <h3>10. Configuración de reglas de diseño, ruteo de pistas y DRC</h3>
+                <p>Una vez importados los componentes, los distribuimos estratégicamente buscando minimizar la longitud de las conexiones y evitar cruces innecesarios (guiándonos por las líneas finas del <em>ratsnest</em>). En la barra lateral derecha disponemos de las herramientas para trazar pistas de cobre (tecla <code>X</code>), colocar vías, añadir texto en serigrafía y dibujar el contorno de corte.</p>
+                <img src="Imagen11.png" alt="Herramientas del editor de placas y trazado de pistas" style="width: 100%; max-width: 800px; height: auto;">
+                <p>Antes de trazar las pistas, es fundamental configurar las <strong>Reglas de Diseño (Design Rules)</strong> según las capacidades de nuestra fresadora o fabricante. En la esquina superior izquierda abrimos el desplegable de tamaños predefinidos y entramos a <strong>Configuración de la placa &gt; Restricciones</strong>, donde definimos el ancho mínimo de pista (por ejemplo 0.4 mm o 16 mil para la broca de 1/64") y la separación mínima (Clearance) entre pistas para que la herramienta de corte no las arranque ni deje cortocircuitos.</p>
+                <img src="Imagen12.png" alt="Configuración de restricciones y reglas de diseño en KiCad" style="width: 100%; max-width: 800px; height: auto;">
+                <p>Al finalizar el ruteo y definir el contorno cerrado de la placa en la capa <code>Edge.Cuts</code>, ejecutamos el <strong>Comprobador de Reglas de Diseño (DRC)</strong>. Esta herramienta audita automáticamente toda la tarjeta para garantizar que ninguna pista esté demasiado cerca de otra, que no existan conexiones sin rutear y que ningún componente invada el borde de corte.</p>
+                <img src="Imagen13.png" alt="Ejecución del comprobador de reglas de diseño DRC" style="width: 100%; max-width: 800px; height: auto;">
+            </article>
+
+            <!-- TARJETA NUEVA SIN IMAGEN: CAPAS ESTÁNDAR DE KICAD -->
+            <article class="card searchable">
+                <span class="badge">Estructura de Capas</span>
+                <h3>11. Capas principales en el diseño de una PCB en KiCad</h3>
+                <p>Para exportar correctamente los archivos de fabricación es esencial entender qué información contiene cada capa dentro del editor de placas:</p>
+                <ul style="margin: 12px 0 12px 25px; line-height: 1.7;">
+                    <li><strong><code>F.Cu</code> (Front Copper) y <code>B.Cu</code> (Back Copper):</strong> Representan las pistas y pads conductores de cobre en la cara superior e inferior de la placa, respectivamente.</li>
+                    <li><strong><code>Edge.Cuts</code>:</strong> Define el contorno exterior cerrado por donde se recortará la tarjeta física (ya sea con fresa de corte o en fábrica).</li>
+                    <li><strong><code>F.Silkscreen</code> / <code>B.Silkscreen</code>:</strong> Es la capa de serigrafía donde se imprimen los designadores (<code>R1</code>, <code>U1</code>), marcas de polaridad y logotipos informativos.</li>
+                    <li><strong><code>F.Mask</code> / <code>B.Mask</code>:</strong> Indica las aberturas de la máscara antisoldante (barniz protector), dejando expuestos únicamente los pads metálicos que recibirán soldadura.</li>
+                </ul>
             </article>
 
             <article class="card searchable">
-                <span class="badge">Exportar</span>
-                <h3>¿Cómo exportar los archivos a gerber?</h3>
-                <p>Una vez que nuestro diseño este terminado y no posea ningun error o aviso, lo que queremos es exportar los archivos para poder empezar a fabricar. Esto lo haremos desde "Archivo" y buscando "Salidas de fabricación" se nos desplegara las opciones posibles que tenemos.</p>
-                <img src="Imagen14.png" alt="Imagen" style="width: 100%; max-width: 800px; height: auto;">
-                <p>En nuestro caso pulsaremos la opción de "Gerbers" lo cual nos abrira la siguiente ventana. Y en la parte de "Formato de trazado" cambiaremos el formato a un archivo "SVG" lo cual nos cambiara el menu (Al de la segunda imagen).</p>
-                <img src="Imagen15.png" alt="Imagen" style="width: 100%; max-width: 800px; height: auto;">
-                <img src="Imagen16.png" alt="Imagen" style="width: 100%; max-width: 800px; height: auto;">
-                <p>Ya en esta ventana dejaremos incluidas solamente las capas que nosotros ocupamos e incluiremos el apartado de "Ajustar pagina a la placa" para posteriormente pulsar "Trazar" lo cual nos creara los archivos para poder posteriormente configurar nuestros archivos de fabricación. NOTA: si no somos nosotros mismos los que vamos a fabricar las placas, es importante en esa misma ventana pulsar "Guardar" para poder crear un reporte el cual indicara cosas como los componentes, donde va cada uno etc.</p>
-                <img src="Imagen17.png" alt="Imagen" style="width: 100%; max-width: 800px; height: auto;">
+                <span class="badge">Exportación</span>
+                <h3>12. Exportación de archivos de fabricación (SVG para CNC y Gerber)</h3>
+                <p>Una vez que nuestro diseño supera el DRC con cero errores y cero advertencias críticas, procedemos a generar los archivos de salida. En el menú superior entramos a <strong>Archivo &gt; Salidas de fabricación</strong>, donde encontramos las distintas opciones de exportación según el método de manufactura que vayamos a utilizar.</p>
+                <img src="Imagen14.png" alt="Menú Archivo y Salidas de fabricación en KiCad" style="width: 100%; max-width: 800px; height: auto;">
+                <p>Cuando fabricamos prototipos rápidos en el laboratorio utilizando la plataforma <strong>Mods CE</strong> y la fresadora <strong>Roland monoFab SRM-20</strong>, seleccionamos la opción <em>Gerbers</em> o <em>Trazar (Plot)</em> y cambiamos el <strong>Formato de trazado a <code>SVG</code></strong> (gráficos vectoriales escalables), lo que adapta las opciones de la ventana de exportación tal como se muestra a continuación:</p>
+                <img src="Imagen15.png" alt="Ventana de trazado y selección de formato SVG" style="width: 100%; max-width: 800px; height: auto;">
+                <img src="Imagen16.png" alt="Selección de capas y ajuste de página en exportación SVG" style="width: 100%; max-width: 800px; height: auto;">
+                <p>En esta ventana marcamos únicamente las capas que vamos a maquinar (por ejemplo <code>F.Cu</code> para las pistas y <code>Edge.Cuts</code> para el contorno exterior), activamos la casilla de <strong>"Ajustar página a la placa"</strong> (o escala 1:1 exacta) para no alterar las dimensiones reales de los componentes y pulsamos <strong>Trazar</strong>. Si en cambio enviamos la placa a una fábrica profesional (como JLCPCB), mantenemos el formato <strong>Gerber</strong> estándar y generamos también los <em>Archivos de taladrado (Excellon)</em> para las perforaciones.</p>
+                <img src="Imagen17.png" alt="Archivos vectoriales generados listos para fabricación" style="width: 100%; max-width: 800px; height: auto;">
+            </article>
+
+            <!-- TARJETA NUEVA SIN IMAGEN: VISOR 3D Y VERIFICACIÓN FINAL -->
+            <article class="card searchable">
+                <span class="badge">Inspección 3D y Resumen</span>
+                <h3>13. Visualización 3D y validación previa al maquinado</h3>
+                <p>Antes de cerrar el proyecto, KiCad permite presionar la combinación <code>Alt + 3</code> para abrir el <strong>Visor 3D integrado</strong>. Esta herramienta renderiza la placa con el acabado de cobre, fibra de vidrio, serigrafía y los modelos tridimensionales de los componentes montados, lo que nos ayuda a detectar colisiones mecánicas o errores de orientación antes de gastar material.</p>
+                <p>En resumen, trabajar en KiCad nos permite mantener una trazabilidad completa: cualquier cambio realizado en el esquemático se actualiza con un clic en la PCB, las reglas DRC previenen cortocircuitos físicos y la versatilidad de exportación (SVG o Gerber) conecta directamente nuestro diseño digital con el taller de fabricación electrónica.</p>
             </article>
         </section>
 <!-- ================= PESTAÑA: ALTIUM DESIGNER ================= -->
