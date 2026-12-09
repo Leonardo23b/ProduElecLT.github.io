@@ -1196,172 +1196,246 @@
             </div>
 
             <h2>Soldadura</h2>
-            <p style="margin-bottom: 1.5rem;">Aquí vamos a documentar las distintas técnicas que existen para soldar componentes electrónicos y, al final, cómo lo realizamos nosotros con nuestra propia placa.</p>
+            <p style="margin-bottom: 1.5rem;">Aquí documentamos las distintas técnicas que existen para soldar componentes electrónicos, los criterios para identificar una buena unión y los dos procesos prácticos que realizamos en el laboratorio: nuestra placa navideña SMD y la placa principal de nuestro control tipo Nintendo Switch.</p>
 
             <!-- TÉCNICA 1 -->
-            <div class="card">
+            <article class="card searchable">
                 <span class="badge">Técnicas de soldadura</span>
                 <h3>Soldadura con cautín (through-hole)</h3>
                 <img src="soldadura-cautin.png" alt="Soldadura con cautín de componente through-hole" style="width: 100%; max-width: 800px; height: auto;">
-                <p>Es la técnica más básica y común. Los componentes tienen patas que atraviesan la placa y se sueldan del otro lado. Se calienta a la vez la pata y la pista con la punta del cautín, se aplica el estaño y se retira, dejando una unión brillante en forma de cono.</p>
-            </div>
+                <p>Es la técnica más básica y común. Los componentes tienen terminales metálicas que atraviesan las perforaciones de la placa y se sueldan por la cara inferior. Se calientan de forma simultánea la terminal y el pad de cobre con la punta del cautín durante un par de segundos, se aporta el hilo de estaño para que fluya por capilaridad y se retira, dejando una unión brillante en forma de cono cóncavo.</p>
+            </article>
 
             <!-- TÉCNICA 2 -->
-            <div class="card">
+            <article class="card searchable">
                 <span class="badge">Técnicas de soldadura</span>
                 <h3>Soldadura SMD con cautín</h3>
                 <img src="soldadura-smd-cautin.png" alt="Soldadura SMD con cautín" style="width: 100%; max-width: 800px; height: auto;">
-                <p>Se usa para componentes de montaje superficial. Primero se estaña una de las pistas, se sujeta el componente con pinzas y se suelda un lado; después se sueldan las demás terminales. Requiere punta fina, buen pulso y, de preferencia, flux.</p>
-            </div>
+                <p>Se emplea para componentes de montaje superficial (Surface Mount Device) que no atraviesan la PCB, sino que descansan directamente sobre pads planos. Primero se aplica pasta flux y se estaña únicamente uno de los pads; después se sujeta el componente con pinzas de precisión, se funde ese primer punto para fijarlo y finalmente se sueldan las demás terminales. Requiere punta fina, buen pulso y control de temperatura.</p>
+            </article>
 
             <!-- TÉCNICA 3 -->
-            <div class="card">
+            <article class="card searchable">
                 <span class="badge">Técnicas de soldadura</span>
                 <h3>Soldadura con aire caliente</h3>
                 <img src="soldadura-aire-caliente.png" alt="Estación de aire caliente" style="width: 100%; max-width: 800px; height: auto;">
-                <p>Se aplica pasta de soldar sobre las pistas, se coloca el componente y se calienta con una pistola de aire caliente hasta que la pasta se funde. Es ideal para circuitos integrados con muchas terminales y para retrabajo.</p>
-            </div>
+                <p>Consiste en aplicar soldadura en pasta sobre los pads, posicionar los componentes encima y dirigir un flujo controlado de aire caliente con una estación de retrabajo hasta alcanzar el punto de fusión de la aleación. Es la técnica ideal para circuitos integrados con muchos pines (como QFN o TQFP) y para retirar componentes SMD sin arrancar las pistas.</p>
+            </article>
 
             <!-- TÉCNICA 4 -->
-            <div class="card">
+            <article class="card searchable">
                 <span class="badge">Técnicas de soldadura</span>
                 <h3>Soldadura por reflujo</h3>
                 <img src="soldadura-reflujo.png" alt="Horno de reflujo" style="width: 100%; max-width: 800px; height: auto;">
-                <p>Se coloca pasta de soldar en toda la placa, se montan todos los componentes y se mete a un horno o plancha de reflujo que sigue un perfil de temperatura. Permite soldar muchos componentes SMD a la vez y con resultados muy uniformes.</p>
-            </div>
+                <p>Se deposita pasta de soldar sobre toda la placa mediante una plantilla metálica (stencil), se colocan todos los componentes y se introduce la tarjeta en un horno o plancha de reflujo que sigue una curva térmica controlada (precalentamiento, activación del flux, fusión y enfriamiento). Permite soldar decenas o cientos de componentes SMD simultáneamente con resultados uniformes.</p>
+            </article>
 
             <!-- TÉCNICA 5 -->
-            <div class="card">
+            <article class="card searchable">
                 <span class="badge">Técnicas de soldadura</span>
                 <h3>Soldadura por ola</h3>
                 <img src="soldadura-ola.png" alt="Máquina de soldadura por ola" style="width: 100%; max-width: 800px; height: auto;">
-                <p>Es una técnica industrial para componentes through-hole. La placa pasa sobre una ola de estaño fundido que suelda todas las patas de una sola vez. Se usa en producción en masa, no suele hacerse de forma manual.</p>
-            </div>
+                <p>Es un proceso industrial automatizado para componentes through-hole. La placa avanza sobre una banda transportadora que la hace pasar por encima de una ola continua de estaño fundido, soldando todas las terminales inferiores en una sola pasada. Se utiliza exclusivamente en líneas de producción en masa.</p>
+            </article>
 
             <!-- TÉCNICA 6 -->
-            <div class="card">
+            <article class="card searchable">
                 <span class="badge">Técnicas de soldadura</span>
-                <h3>Desoldado</h3>
+                <h3>Desoldado y retrabajo</h3>
                 <img src="desoldado.png" alt="Desoldado con malla" style="width: 100%; max-width: 800px; height: auto;">
-                <p>No es una forma de soldar, pero es indispensable para corregir errores. Se retira el estaño sobrante con malla desoldadora o con una bomba de succión para poder quitar o cambiar un componente sin dañar la placa.</p>
-            </div>
+                <p>No es una técnica de unión, pero resulta indispensable para corregir puentes de estaño o reemplazar piezas defectuosas. Se utiliza malla de cobre trenzada impregnada con flux (que absorbe el estaño fundido por capilaridad) o una bomba de succión al vacío para dejar limpios los pads y perforaciones sin sobrecalentar ni levantar la máscara antisoldante.</p>
+            </article>
 
             <!-- AVISO: SIGUE NUESTRO PROCESO -->
-            <div class="card">
-                <span class="badge">Siguiente</span>
-                <h3>Ahora veamos cómo soldamos nosotros</h3>
-                <p>Después de conocer las técnicas más comunes, a continuación mostramos el proceso que seguimos nosotros para soldar nuestras placas, paso a paso.</p>
-            </div>
+            <article class="card searchable">
+                <span class="badge">Práctica 1 · Placa Navideña</span>
+                <h3>Nuestro primer proceso: soldadura SMD en placa de Navidad</h3>
+                <p>Después de revisar las técnicas principales, documentamos el primer proceso que realizamos en el taller: el ensamblaje completo de nuestra placa navideña en forma de muñeco de jengibre, utilizando únicamente componentes SMD soldados manualmente con cautín.</p>
+            </article>
 
-                    <!-- NUESTRO PROCESO: INTRO -->
-                        <!-- NUESTRO PROCESO: INTRO -->
-            <div class="card">
-                <span class="badge">Nuestro proceso</span>
+            <!-- NUESTRO PROCESO: INTRO -->
+            <article class="card searchable">
+                <span class="badge">Práctica 1 · Intro</span>
                 <h3>Soldadura de nuestra placa de Navidad</h3>
                 <img src="placa-jengibre.png" alt="Placa de Navidad en forma de muñeco de jengibre" style="width: 100%; max-width: 800px; height: auto;">
-                <p>Esta parte explica cómo soldamos la placa que hicimos para Navidad, que tiene forma de muñeco de jengibre. En esta placa soldamos únicamente componentes SMD, por lo que usamos la técnica de soldadura SMD con cautín que vimos antes. A continuación mostramos el proceso paso a paso, desde la preparación del área de trabajo hasta la limpieza final de la placa.</p>
-            </div>
+                <p>Esta sección explica cómo soldamos la placa conmemorativa de Navidad con silueta de muñeco de jengibre. Al trabajar exclusivamente con resistencias y LEDs de montaje superficial, aplicamos la técnica de soldadura SMD con cautín paso a paso, desde la preparación de la estación hasta las pruebas de encendido.</p>
+            </article>
 
             <!-- PASO 1 -->
-            <div class="card">
-                <span class="badge">SMD · Paso 1</span>
+            <article class="card searchable">
+                <span class="badge">Jengibre · Paso 1</span>
                 <h3>Preparar el área y el material</h3>
                 <img src="jengibre-paso1.png" alt="Material preparado para soldar la placa" style="width: 100%; max-width: 800px; height: auto;">
-                <p>Antes de encender el cautín preparamos todo lo que íbamos a necesitar: el cautín con punta fina, estaño delgado, pasta para soldar, pinzas para sujetar los componentes, malla desoldadora por si cometíamos un error, y la esponja o lana de latón para limpiar la punta. Como los componentes SMD son muy pequeños, es importante tener buena iluminación y, si se puede, una lupa o un microscopio para ver bien lo que hacemos. También trabajamos en un lugar bien ventilado, porque al soldar se desprenden humos que no conviene inhalar.</p>
-            </div>
+                <p>Antes de encender el cautín preparamos todo lo que íbamos a necesitar: el cautín con punta fina, estaño delgado, pasta para soldar, pinzas para sujetar los componentes, malla desoldadora por si cometíamos un error y la lana de latón para limpiar la punta. Como los componentes SMD son muy pequeños, aseguramos buena iluminación y trabajamos en un espacio ventilado para evitar inhalar los vapores del flux.</p>
+            </article>
 
             <!-- PASO 2 -->
-            <div class="card">
-                <span class="badge">SMD · Paso 2</span>
+            <article class="card searchable">
+                <span class="badge">Jengibre · Paso 2</span>
                 <h3>Encender el cautín y estañar la punta</h3>
-                <img src="jengibre-paso2.png" alt="Estañando la punta del cautín" style="width: 100%; max-width: 800px; height: auto;   ">
+                <img src="jengibre-paso2.png" alt="Estañando la punta del cautín" style="width: 100%; max-width: 800px; height: auto;">
                 <img src="jengibre-paso2.1.png" alt="Estañando la punta del cautín" style="width: 100%; max-width: 800px; height: auto;">
-                <p>Encendemos el cautín y esperamos a que alcance la temperatura adecuada. Lo primero que hacemos es limpiar la punta y estañarla: le aplicamos un poco de estaño para que quede cubierta con una capa brillante. Esto es lo que hace que el calor se transfiera mejor del cautín a los componentes, y una punta sin estañar o sucia hace que soldar sea mucho más difícil. Mientras trabajamos, volvemos a limpiar la punta cada cierto tiempo y le ponemos estaño nuevo.</p>
-            </div>
+                <p>Encendemos el cautín y esperamos a que alcance su temperatura de trabajo. Lo primero que hacemos es limpiar la punta en la esponja de latón y estañarla aplicando una ligera capa de soldadura brillante. Esta película metálica mejora la transferencia térmica hacia los pads y evita que la punta se oxide.</p>
+            </article>
 
             <!-- PASO 3 -->
-            <div class="card">
-                <span class="badge">SMD · Paso 3</span>
+            <article class="card searchable">
+                <span class="badge">Jengibre · Paso 3</span>
                 <h3>Identificar los componentes y su posición</h3>
                 <img src="jengibre-paso3.png" alt="Componentes y placa con la posición de cada uno" style="width: 100%; max-width: 800px; height: auto;">
-                <p>Antes de soldar, revisamos qué componente va en cada lugar de la placa, apoyándonos en el diseño y en las marcas de la placa. Prestamos especial atención a los componentes que tienen polaridad, porque si los soldamos al revés no van a funcionar bien. Es recomendable tener a la mano todos los componentes ordenados, para no confundirlos entre sí, ya que muchos SMD son casi idénticos a simple vista.</p>
-            </div>
+                <p>Antes de soldar verificamos la ubicación de cada pieza apoyándonos en el diseño y la serigrafía de la tarjeta. Prestamos especial atención a la polaridad de los LEDs (ánodo y cátodo), ya que soldarlos invertidos impediría que encendieran, y mantuvimos los componentes ordenados para no mezclar valores.</p>
+            </article>
 
             <!-- PASO 4 -->
-            <div class="card">
-                <span class="badge">SMD · Paso 4</span>
+            <article class="card searchable">
+                <span class="badge">Jengibre · Paso 4</span>
                 <h3>Aplicar pasta para soldar a los pads</h3>
                 <img src="jengibre-paso4.1.png" alt="Aplicando pasta para soldar en los pads" style="width: 100%; max-width: 800px; height: auto;">
                 <img src="jengibre-paso4.png" alt="Aplicando pasta para soldar en los pads" style="width: 100%; max-width: 800px; height: auto;">
-                <p>Aplicamos pasta para soldar sobre los pads donde va a ir el componente. En SMD es muy importante, porque ayuda a que el estaño se acomode bien en los pads pequeños y evita que se formen puentes entre terminales cercanas. También ayuda a que el componente se asiente mejor al soldarlo.</p>
-            </div>
+                <p>Aplicamos pasta flux sobre los pads de cobre donde irá cada componente. En SMD este paso es clave porque limpia el óxido superficial, ayuda a que el estaño se distribuya de manera uniforme sobre el área metálica y evita la formación de puentes entre terminales cercanas.</p>
+            </article>
 
             <!-- PASO 5 -->
-            <div class="card">
-                <span class="badge">SMD · Paso 5</span>
-                <h3>Estañar un pad</h3>
+            <article class="card searchable">
+                <span class="badge">Jengibre · Paso 5</span>
+                <h3>Estañar un pad de referencia</h3>
                 <img src="jengibre-paso5.png" alt="Pad estañado" style="width: 100%; max-width: 800px; height: auto;">
-                <p>Antes de colocar el componente, estañamos uno de los pads: derretimos una pequeña cantidad de estaño sobre él, solo lo suficiente para que quede una gotita. Este pad va a servir como punto de sujeción, para que el componente quede fijo mientras soldamos el resto de las terminales.</p>
-            </div>
+                <p>Antes de colocar el componente depositamos una pequeña gota de estaño en uno de los dos pads. Este punto servirá como anclaje mecánico para inmovilizar la pieza mientras soldamos el extremo opuesto.</p>
+            </article>
 
             <!-- PASO 6 -->
-            <div class="card">
-                <span class="badge">SMD · Paso 6</span>
+            <article class="card searchable">
+                <span class="badge">Jengibre · Paso 6</span>
                 <h3>Colocar y fijar el componente</h3>
                 <img src="jengibre-paso6.png" alt="Colocando un componente SMD con pinzas" style="width: 100%; max-width: 800px; height: auto;">
-                <p>Con las pinzas tomamos el componente y lo colocamos sobre sus pads, alineándolo con cuidado. Con una mano sostenemos el componente en su lugar con las pinzas y con la otra calentamos el pad estañado hasta que el estaño se funda y quede unida la primera terminal. Ya fijado, soltamos las pinzas y revisamos que el componente haya quedado bien alineado; si no, podemos volver a calentar ese punto para corregirlo.</p>
-            </div>
+                <p>Con las pinzas tomamos el componente SMD y lo alineamos sobre sus pads. Manteniendo una leve presión con las pinzas, tocamos con la punta del cautín el pad previamente estañado hasta que la soldadura se funde y atrapa la primera terminal. Luego soltamos y verificamos que haya quedado centrado y plano.</p>
+            </article>
 
             <!-- PASO 7 -->
-            <div class="card">
-                <span class="badge">SMD · Paso 7</span>
+            <article class="card searchable">
+                <span class="badge">Jengibre · Paso 7</span>
                 <h3>Soldar las demás terminales</h3>
                 <img src="jengibre-paso7.png" alt="Soldando las terminales restantes del componente" style="width: 100%; max-width: 800px; height: auto;">
                 <img src="jengibre-paso7.1.png" alt="Soldando las terminales restantes del componente" style="width: 100%; max-width: 800px; height: auto;">
-                <p>Una vez fijado el componente, soldamos las demás terminales. Tocamos con la punta del cautín el pad y la terminal al mismo tiempo, agregamos un poco de estaño y retiramos. Usamos poco estaño, porque en componentes tan pequeños es fácil poner de más y unir terminales que no deben estar conectadas. Repetimos este proceso, componente por componente, hasta terminar con todos los de la placa.</p>
-            </div>
+                <p>Una vez fijado el componente, soldamos la terminal contraria calentando simultáneamente el pad y el extremo metálico del componente, aportando una cantidad mínima de estaño para formar un filete limpio y brillante sin excesos.</p>
+            </article>
 
             <!-- PASO 8 -->
-            <div class="card">
-                <span class="badge">SMD · Paso 8</span>
+            <article class="card searchable">
+                <span class="badge">Jengibre · Paso 8</span>
                 <h3>Revisar y corregir errores</h3>
-                <p>Revisamos todas las uniones, de preferencia con una lupa, buscando que no haya puentes de estaño entre terminales, que ninguna terminal haya quedado sin soldar y que cada componente esté bien asentado y en la posición correcta. Si hay estaño de más o un puente, lo retiramos con la malla desoldadora y, si hace falta, volvemos a aplicar pasta para soldar y a soldar.</p>
-            </div>
+                <p>Inspeccionamos cada unión con buena iluminación buscando que no existan soldaduras frías (opacas o grumosas), terminales levantadas o cortocircuitos entre pistas. En caso de exceso de estaño, lo retiramos con malla desoldadora.</p>
+            </article>
 
             <!-- PRUEBA -->
-            <div class="card">
-                <span class="badge">Resultado</span>
+            <article class="card searchable">
+                <span class="badge">Jengibre · Resultado</span>
                 <h3>Probar la placa</h3>
                 <img src="jengibre-prueba.png" alt="Placa de muñeco de jengibre funcionando" style="width: 100%; max-width: 800px; height: auto;">
                 <img src="jengibre-prueba1.png" alt="Placa de muñeco de jengibre funcionando" style="width: 100%; max-width: 800px; height: auto;">
-                <p>Cuando terminamos de soldar todos los componentes, conectamos la alimentación para comprobar que la placa funcionara como esperábamos. Si algo no funciona, lo primero que revisamos son las uniones soldadas y la posición y polaridad de los componentes.</p>
-            </div>
+                <p>Al concluir el montaje alimentamos el circuito para comprobar el encendido correcto de todos los LEDs, verificando continuidad y funcionamiento estable.</p>
+            </article>
 
             <!-- LIMPIEZA FINAL -->
-            <div class="card">
-                <span class="badge">Al terminar</span>
+            <article class="card searchable">
+                <span class="badge">Jengibre · Limpieza</span>
                 <h3>Limpieza de la placa</h3>
-                <p>Al terminar, limpiamos la placa para quitar los residuos de pasta para soldar que quedan alrededor de las uniones. También apagamos el cautín, limpiamos la punta y la dejamos estañada para protegerla mientras se enfría. Por último, limpiamos el área de trabajo y nos lavamos bien las manos, para no dejar residuos del estaño ni de la pasta.</p>
-            </div>
+                <p>Limpiamos los residuos de flux con alcohol isopropílico para evitar corrosión futura, apagamos el cautín dejando su punta protegida con una capa de estaño y ordenamos la estación de trabajo.</p>
+            </article>
 
-            <div class="card">
+            <article class="card searchable">
                 <span class="badge">Arbol de navidad</span>
                 <h3>Ahora veamos los resultados</h3>
-                <p>Posterior a todo el proceso de soldadura realizado, podemos observar los resultados obtenidos a su vez exponiendo nuestra placa en el arbol de navidad de la carrera en la mecacueva</p>
-                
+                <p>Posterior a todo el proceso de soldadura realizado, podemos observar los resultados obtenidos exponiendo nuestra placa en el árbol de Navidad de la carrera en la Mecacueva:</p>
+            </article>
+
+            <div style="max-width: 360px; margin: 0 auto 2rem auto;">
+                <div style="position: relative; padding-bottom: 177.78%; height: 0; overflow: hidden; border-radius: 12px;">
+                    <iframe
+                        src="https://www.youtube.com/embed/hzUtRndHtX0"
+                        title="PlacaNavidad"
+                        style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen>
+                    </iframe>
+                </div>
             </div>
 
-            <div style="max-width: 360px; margin: 0 auto;">
-  <div style="position: relative; padding-bottom: 177.78%; height: 0; overflow: hidden; border-radius: 12px;">
-    <iframe
-      src="https://www.youtube.com/embed/hzUtRndHtX0"
-      title="PlacaNavidad"
-      style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-      allowfullscreen>
-    </iframe>
-  </div>
-</div>
+            <!-- ========================================================================= -->
+            <!-- PRÁCTICA 2: SOLDADURA SMD Y RETRABAJO EN PCB DEL CONTROL (PLACA AZUL)     -->
+            <!-- ========================================================================= -->
+            <article class="card searchable">
+                <span class="badge">Práctica 2 · PCB del Control</span>
+                <h3>Soldadura SMD, desoldado y retrabajo en la placa del Proyecto Final</h3>
+                <p>Además de la placa navideña, aplicamos técnicas de soldadura de precisión y corrección en laboratorio sobre la PCB fabricada industrialmente (máscara antisoldante azul) para nuestro control inalámbrico tipo Nintendo Switch. En esta tarjeta combinamos componentes pasivos SMD diminutos (resistencias y capacitores cerámicos en empaquetados 0603/0805), pulsadores táctiles superficiales, el módulo microcontrolador <strong>Seeed Studio XIAO nRF52840</strong> soldado por pads almenados (castellated holes) y adaptaciones técnicas de resistencias through-hole.</p>
+            </article>
+
+            <!-- PASO 1 PLACA AZUL -->
+            <article class="card searchable">
+                <span class="badge">PCB Control · Paso 1</span>
+                <h3>Insumos y herramientas de retrabajo en mesa</h3>
+                <img src="sold10.jpg" alt="Insumos de soldadura: lana de latón, pasta flux, malla desoldadora, estaño y bomba de succión" style="width: 100%; max-width: 800px; height: auto;">
+                <p>Para trabajar sobre una PCB con pistas de alta densidad reunimos el kit completo de soldadura y corrección: <strong>lana metálica de latón</strong> (a la izquierda) para limpiar la punta del cautín sin provocar choques térmicos como ocurre con las esponjas húmedas; <strong>pasta flux</strong> para mejorar la humectación del estaño; <strong>malla desoldadora</strong> de cobre trenzado; <strong>hilo de soldadura 60/40</strong> de diámetro delgado (<code>SOL60-020</code>); pinzas antiestáticas de punta fina y un <strong>extractor o bomba de succión</strong> para retirar excedentes de soldadura.</p>
+            </article>
+
+            <!-- PASO 2 PLACA AZUL -->
+            <article class="card searchable">
+                <span class="badge">PCB Control · Paso 2</span>
+                <h3>Preparación del cautín con punta fina biselada</h3>
+                <img src="sold11.jpg" alt="Cautín en su soporte metálico con punta fina limpia y estañada" style="width: 100%; max-width: 800px; height: auto;">
+                <p>Utilizamos un cautín con punta cónica fina ligeramente curva, ideal para acceder a pads SMD pequeños sin tocar componentes vecinos. Antes de acercarlo a la tarjeta azul, verificamos que la punta estuviera libre de residuos carbonizados y recubierta con una capa uniforme de estaño fresco para garantizar una transferencia de calor instantánea (evitando tener que dejar apoyado el cautín demasiado tiempo, lo que podría despegar el pad de cobre del sustrato FR-4).</p>
+            </article>
+
+            <!-- PASO 3 PLACA AZUL -->
+            <article class="card searchable">
+                <span class="badge">PCB Control · Paso 3</span>
+                <h3>Pre-estañado de pads SMD en la placa azul (R3, R4 y C3)</h3>
+                <img src="sold8.jpg" alt="Estañado de pads en la posición C3 de la placa azul" style="width: 100%; max-width: 800px; height: auto;">
+                <img src="sold9.jpg" alt="Estañado del pad de la resistencia R3" style="width: 100%; max-width: 800px; height: auto;">
+                <img src="sold12.jpg" alt="Estañado del pad de la resistencia R4 junto al cautín" style="width: 100%; max-width: 800px; height: auto;">
+                <p>Siguiendo la técnica de montaje superficial manual, comenzamos depositando una microgota de estaño en uno de los pads de cada huella (<code>C3</code>, <code>R3</code> y <code>R4</code>). En las imágenes se observa cómo acercamos la punta del cautín al pad de cobre mientras alimentamos una mínima cantidad de hilo de estaño. El objetivo en esta etapa es dejar un pequeño domo brillante sin que la soldadura brinque hacia las vías cercanas ni cubra el pad opuesto.</p>
+            </article>
+
+            <!-- PASO 4 PLACA AZUL -->
+            <article class="card searchable">
+                <span class="badge">PCB Control · Paso 4</span>
+                <h3>Corrección y limpieza de exceso de soldadura con bomba de succión</h3>
+                <img src="sold7.jpg" alt="Uso de bomba de succión y cautín para limpiar el pad C3" style="width: 100%; max-width: 800px; height: auto;">
+                <p>Cuando al pre-estañar un pad SMD queda demasiado volumen de estaño —lo cual provoca que el componente quede inclinado o se levante de un lado (efecto conocido como <em>tombstoning</em>)— es necesario retirar el sobrante antes de montar la pieza. Como se muestra en la imagen sobre el pad <strong>C3</strong>, cargamos el émbolo de la bomba de succión, fundimos el estaño con la punta del cautín e inmediatamente colocamos la boquilla de teflón encima para disparar el vacío y succionar el metal fundido, dejando el pad plano y listo para volver a trabajarlo.</p>
+            </article>
+
+            <!-- PASO 5 PLACA AZUL -->
+            <article class="card searchable">
+                <span class="badge">PCB Control · Paso 5</span>
+                <h3>Inspección macro de capacitores y resistencias SMD terminadas</h3>
+                <img src="sold3.jpg" alt="Vista macro del capacitor SMD C3 soldado correctamente" style="width: 100%; max-width: 800px; height: auto;">
+                <img src="sold4.jpg" alt="Vista macro de la resistencia SMD R2 (1001) y el capacitor C2" style="width: 100%; max-width: 800px; height: auto;">
+                <p>En estas tomas macro comprobamos el acabado final de los componentes pasivos SMD una vez soldados ambos extremos: el capacitor cerámico multicapa <strong>C3</strong>, el capacitor <strong>C2</strong> y la resistencia SMD <strong>R2</strong> (código <code>1001</code>, correspondiente a 1 kΩ). Se aprecia que los componentes quedaron perfectamente alineados sobre su serigrafía, sin puentes con las pistas adyacentes y con filetes de estaño cóncavos y brillantes que suben por las terminales metalizadas de cada pieza, señal de una correcta humectación térmica.</p>
+            </article>
+
+            <!-- PASO 6 PLACA AZUL -->
+            <article class="card searchable">
+                <span class="badge">PCB Control · Paso 6</span>
+                <h3>Montaje superficial de botones táctiles (SW5 y SW6)</h3>
+                <img src="sold2.jpg" alt="Botones push-button SMD SW5 y SW6 soldados en la cara posterior" style="width: 100%; max-width: 800px; height: auto;">
+                <p>En la cara opuesta de la tarjeta soldamos los pulsadores SMD de cuatro terminales (<code>SW5</code> y <code>SW6</code>, correspondientes a los gatillos superiores). Para evitar que el botón quedara chueco y se atorara al presionarlo, fijamos primero una de las esquinas, presionamos suavemente el cuerpo del interruptor contra la superficie de la PCB para asegurar un apoyo totalmente plano y procedimos a soldar las tres patas restantes.</p>
+            </article>
+
+            <!-- PASO 7 PLACA AZUL -->
+            <article class="card searchable">
+                <span class="badge">PCB Control · Paso 7</span>
+                <h3>Retrabajo y adaptación de resistencias through-hole sobre pads SMD</h3>
+                <img src="sold5.jpg" alt="Adaptación de resistencias through-hole dobladas sobre los pads SMD de R9 y R8" style="width: 100%; max-width: 800px; height: auto;">
+                <p>Debido a que algunas huellas de resistencias en el diseño original quedaron demasiado estrechas para soldar cómodamente los paquetes SMD disponibles en el laboratorio, aplicamos una técnica de adaptación mecánica: utilizamos resistencias axiales through-hole (como las de 2.2 kΩ en <code>R9</code> y <code>R8</code>), doblamos sus terminales metálicas en forma de arco para ajustar exactamente la distancia entre centros, recortamos el sobrante y soldamos sus extremos directamente sobre los pads superficiales, logrando una unión firme y eléctricamente continua.</p>
+            </article>
+
+            <!-- PASO 8 PLACA AZUL -->
+            <article class="card searchable">
+                <span class="badge">PCB Control · Resultado Final</span>
+                <h3>Placa del control completamente ensamblada y soldada</h3>
+                <img src="sold6.jpg" alt="Vista completa de la PCB azul ensamblada con el Seeed XIAO nRF52840, botones y resistencias" style="width: 100%; max-width: 800px; height: auto;">
+                <p>Finalmente observamos la tarjeta del control completamente ensamblada: en la esquina inferior derecha destaca el microcontrolador <strong>Seeed Studio XIAO nRF52840</strong> soldado al ras de la placa mediante sus pads laterales almenados; en la zona central los pulsadores principales (<code>SW1</code> a <code>SW4</code> y <code>SW7</code>); en la parte inferior los capacitores y resistencias SMD (<code>C1</code>, <code>C2</code>, <code>C3</code>, <code>R2</code>, <code>R3</code>); y en los laterales las resistencias adaptadas, dejando la placa lista para montar el joystick (<code>J1</code>) y realizar las pruebas finales de funcionamiento.</p>
+            </article>
         </section>
 <!-- ================= PESTAÑA: PROYECTO FINAL ================= -->
         <section id="proyecto-final" class="tab-content">
